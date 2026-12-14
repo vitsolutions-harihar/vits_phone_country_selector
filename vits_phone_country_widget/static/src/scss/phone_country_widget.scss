@@ -1,0 +1,92 @@
+.o_phone_country_field {
+    max-width: 320px;
+
+    .o_phone_country_btn {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+        border-right: none;
+        white-space: nowrap;
+        padding-inline: 8px;
+        background-color: var(--o-view-background-color, #fff);
+
+        .o_phone_flag {
+            font-size: 1.15em;
+            line-height: 1;
+        }
+        .o_phone_dial {
+            font-weight: 500;
+            font-size: .85rem;
+        }
+        .fa-caret-down {
+            font-size: .75rem;
+            opacity: .6;
+        }
+    }
+
+    .o_phone_number_input {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+
+    .o_phone_country_dropdown {
+        position: absolute;
+        top: calc(100% + 2px);
+        left: 0;
+        z-index: 1055;
+        width: 300px;
+        max-height: 320px;
+        background: var(--o-view-background-color, #fff);
+        border: 1px solid rgba(0, 0, 0, .15);
+        border-radius: .375rem;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        animation: o_phone_country_fade .12s ease-out;
+
+        .o_phone_country_search {
+            margin: 6px;
+            width: calc(100% - 12px);
+            font-size: .85rem;
+        }
+
+        .o_phone_country_list {
+            overflow-y: auto;
+            max-height: 260px;
+        }
+
+        .o_phone_country_empty {
+            padding: 10px;
+            font-size: .85rem;
+            text-align: center;
+        }
+
+        .o_phone_country_item {
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: .85rem;
+            transition: background-color .1s ease-in;
+
+            .o_phone_flag {
+                font-size: 1.1em;
+            }
+            .o_phone_country_code {
+                font-size: .8rem;
+            }
+
+            &:hover {
+                background-color: rgba(0, 0, 0, .06);
+            }
+        }
+    }
+}
+
+@keyframes o_phone_country_fade {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

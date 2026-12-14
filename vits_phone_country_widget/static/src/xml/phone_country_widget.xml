@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="hms_phone_country_widget.PhoneCountryField" owl="1">
+        <div class="o_phone_country_field d-inline-flex align-items-center position-relative" t-ref="root">
+
+            <t t-if="props.readonly">
+                <span class="o_phone_flag me-1" t-esc="currentFlag"/>
+                <span t-esc="selectedCountry ? '+' + selectedCountry.phone_code : ''"/>
+                <span class="ms-1" t-esc="numberPart"/>
+            </t>
+
+            <t t-else="">
+                <button type="button"
+                        class="btn btn-outline-secondary o_phone_country_btn d-flex align-items-center"
+                        t-on-click="toggleDropdown">
+                    <span class="o_phone_flag me-1" t-esc="currentFlag"/>
+                    <span class="o_phone_dial" t-esc="selectedCountry ? '+' + selectedCountry.phone_code : 'Code'"/>
+                    <i class="fa fa-caret-down ms-1"/>
+                </button>
+                <input type="tel"
+                       class="o_phone_number_input form-control"
+                       t-att-value="numberPart"
+                       t-on-input="onNumberInput"
+                       placeholder="Mobile"/>
+
+                <div class="o_phone_country_dropdown shadow" t-if="state.open">
+                    <input type="text"
+                           class="form-control o_phone_country_search"
+                           placeholder="Search country or code..."
+                           t-model="state.search"
+                           t-on-click.stop=""/>
+                    <ul class="o_phone_country_list list-unstyled m-0">
+                        <li t-foreach="filteredCountries" t-as="country" t-key="country.id"
+                            class="o_phone_country_item d-flex align-items-center"
+                            t-on-click="() => this.selectCountry(country)">
+                            <span class="o_phone_flag me-2" t-esc="flagEmoji(country.code)"/>
+                            <span class="o_phone_country_name flex-grow-1" t-esc="country.name"/>
+                            <span class="o_phone_country_code text-muted">+<t t-esc="country.phone_code"/></span>
+                        </li>
+                    </ul>
+                </div>
+            </t>
+
+        </div>
+    </t>
+</templates>
