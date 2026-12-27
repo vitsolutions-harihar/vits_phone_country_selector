@@ -1,6 +1,6 @@
 {
     'name': 'Phone Country Code Selector',
-    'version': '18.0.1.0.0',
+    'version': '19.0.1.0.0',
     'category': 'Tools',
     'summary': 'Adds a searchable flag + dial-code selector to every phone/mobile field',
     'description': """
@@ -31,7 +31,7 @@ class ``o_phone_country_input``.
 
 Compatibility
 -------------
-This release targets Odoo 18. The installation hook scans applications already
+This release targets Odoo 19. The installation hook scans applications already
 installed in the database. Standard ``widget="phone"`` fields in later-installed
 apps are still covered by the registry override; custom Char fields may need
 a dedicated integration.
